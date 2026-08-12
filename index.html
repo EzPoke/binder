@@ -348,12 +348,16 @@ async function uploadImg(input){
   const ext=file.name.split('.').pop();
   const path=`card-${ed.no}-${Date.now()}.${ext}`;
   try{
+    const token=sessionStorage.getItem('sb_token')||SUPA_KEY;
     const res=await fetch(`${SUPA_URL}/storage/v1/object/card-images/${path}`,{
       method:'POST',
-      headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':file.type,'Cache-Control':'3600'},
+      headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+token,'Content-Type':file.type,'Cache-Control':'3600'},
       body:file
     });
-    if(!res.ok)throw new Error('Upload failed');
+    if(!res.ok){
+      const detail=await res.text();
+      throw new Error(res.status+' '+detail);
+    }
     const publicUrl=`${SUPA_URL}/storage/v1/object/public/card-images/${path}`;
     ed.customImg=publicUrl;
     box.innerHTML=`<img id="mcard-img" src="${publicUrl}" alt="${ed.name}" style="width:100%;height:100%;object-fit:cover">`;
