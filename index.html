@@ -332,7 +332,7 @@ function openEdit(no){
           <button class="bcancel" onclick="closeModal()">Close</button>
           ${authed
             ? '<button class="bsave" onclick="saveEdit()">Save changes</button>'
-            : '<input type="password" placeholder="Password" onkeydown="if(event.key===\'Enter\')modalLogin(this)" oninput="scheduleModalLogin(this)" style="flex:1;padding:7px 10px;border:1px solid #e0e0e0;border-radius:6px;font-size:13px;outline:none;text-align:center" id="modal-pw">'
+            : '<input type="password" placeholder="Password" onkeydown="if(event.key===\'Enter\')modalLogin(this)" style="flex:1;padding:7px 10px;border:1px solid #e0e0e0;border-radius:6px;font-size:13px;outline:none;text-align:center" id="modal-pw">'
           }
         </div>
       </div>
